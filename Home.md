@@ -87,9 +87,9 @@ First of all, let’s explain the code. The only files that will be needed are D
 The “Dialogue” class has a list of strings, which will be the sentences that will be displayed. In this code, space will be used to further the dialogue and change the sentence. When we reach the end of the list, the dialogue ends, and after it, one of three things can happen: The textbox closes and the dialogue ends, we are presented with a selection of options, or another dialogue takes its place. 
 We manage all of these dialogues in the dialogue manager. There, we have declared a bunch of dialogues that we will use in the interaction we are going to code. 
  
- [[https://github.com/StarvinXarvin/Dialog-System/blob/main/docs/declaracionDialogo1.png]]
+[[https://github.com/StarvinXarvin/Dialog-System/blob/main/docs/DeclaracionDialogo1.png]]
 
- [[https://github.com/StarvinXarvin/Dialog-System/blob/main/docs/declaracionDialogo2.png]]
+[[https://github.com/StarvinXarvin/Dialog-System/blob/main/docs/DeclaracionDialogo2.png]]
 
 In  the dialogue manager, we also have some auxiliary variables and functions, all declared in dialogueManager.h and then defined in dialogueManager.cpp
  
