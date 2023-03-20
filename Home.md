@@ -1,12 +1,12 @@
-#DIALOG SYSTEMS
+# DIALOG SYSTEMS
 
-##What are dialog systems?
+## What are dialog systems?
 
 Dialog systems are a crucial element of most videogames. Like in books or movies, dialogue is one of the primary ways of informing the viewer of how the world before their eyes is, or how the characters involved are. However, in videogames, there is an extra layer to dialogue: The viewer can directly engage with it. The player embodies the character or characters themselves.
 Let’s get more specific. 
 Dialog systems have been present since the early days. They were a way to convey information to the player. Instead of having some random faceless UI telling you what to do, they had a tiny person giving you advice on how to do your quest. However, there are two types of general dialogue systems: Linear dialogue and branching dialogue.
 
-###Linear dialogue
+### Linear dialogue
 
  A very good example of this is the original 1986 The Legend of Zelda, where you would often encounter characters that would shortly engage with you, without expecting a response. These small bits of dialogue give tips to the player while simultaneously adding to the worldbuilding of the game.
  
@@ -20,7 +20,7 @@ One could assume that linear dialogue is something of the past, since hardware w
 
 [[https://github.com/StarvinXarvin/Dialog-System/blob/main/docs/Gta2.jpg]]
  
-###Branching dialogue 
+### Branching dialogue 
 
 Branching dialogue differs from linear dialogue in the player’s ability to choose different options during an exchange. How much the player can change the route of the conversation, and even the game, depends on how complex this branching dialogue is. 
 Dialogue can be made infinitely complex, therefore the amount of options and outcomes of a videogame’s dialogue widely varies. 
@@ -49,7 +49,7 @@ Undertale is also famous for having charming and witty dialogue, but dialogue ch
 
  [[https://github.com/StarvinXarvin/Dialog-System/blob/main/docs/Undertale3.png]]
  
-###Unusual dialogue approaches
+### Unusual dialogue approaches
 
 Whenever I think of a game with a dialogue like I have never seen before, I think of façade (2006). Façade consists of you, the player, visiting a couple for dinner. But the thing is, you don’t have dialogue options. You can actually write anything you want, and they will try to understand you, although 99% of time it will end with them fighting. There are ways to win the game, but you have to carefully think what you are going to say to them. But it’s always fun to start rambling and see how these two react to you and to one another.
  
@@ -65,7 +65,7 @@ Another, less bizarre, approach is the one of Dinner with an Owl (2021). In this
 
 Finally, after having talked about different dialogue approaches, let’s focus on one.
 
-##Indepth branching dialogue
+## In-depth branching dialogue
 To learn how branching dialogue works, we need to introduce the concept of “Dialogue Tree”
 
 [[https://github.com/StarvinXarvin/Dialog-System/blob/main/docs/tree1.png]] 
@@ -98,7 +98,7 @@ In  the dialogue manager, we also have some auxiliary variables and functions, a
 [[https://github.com/StarvinXarvin/Dialog-System/blob/main/docs/metodosManager.png]]
  
 Now, let’s start with the TODOs. 
-###TODO 1 [Button.cpp]: 
+### TODO 1 [Button.cpp]: 
 The first step should be setting the dialogue triggers. 
    -	Button with ID = 1 should enable dialogue
    -	Button with ID = 2 should reset dialogue
@@ -106,7 +106,7 @@ The first step should be setting the dialogue triggers.
 
 [[https://github.com/StarvinXarvin/Dialog-System/blob/main/docs/todo1.png]]
  
-###TODO 2 [DialogueManager.cpp]:
+### TODO 2 [DialogueManager.cpp]:
 The second step should be drawing the textbox and the text through the renderer, which is already implemented in the app with its own functions. 
    -	First If statement, the textbox and the current dialogue text should be drawn. 
    -	Second if statement, in case of a question, the options should be drawn under the current text.
@@ -114,14 +114,14 @@ The second step should be drawing the textbox and the text through the renderer,
  
 [[https://github.com/StarvinXarvin/Dialog-System/blob/main/docs/todo2.png]]
 
-###TODO 3: [DialogueManager.cpp]:
+### TODO 3: [DialogueManager.cpp]:
 The third step would be implementing the ability to choose between two options. 
    -	We will use the keys 1 and 2, detect each input
    -	For each case, set the progress data type (dialogueProgress enum) to its respective stage and then update the dialogue.
  
 [[https://github.com/StarvinXarvin/Dialog-System/blob/main/docs/todo3.png]]
 
-###TODO 4: [DialogueManager.cpp]:
+### TODO 4: [DialogueManager.cpp]:
 The fourth step would be implementing each progress case. 
    -	The first greeting should enable the question state
    -	The answer cases should set the dialogue to their respective answer dialogues, disable question state and advance the progress stage to the 
@@ -131,23 +131,23 @@ The fourth step would be implementing each progress case.
 
 [[https://github.com/StarvinXarvin/Dialog-System/blob/main/docs/todo4.png]]
  
-###TODO 5: [DialogueManager.cpp]:
+### TODO 5: [DialogueManager.cpp]:
 The final step is substituting the “TRAVELER” in the first “firstQuestion” string by the name of the player (“playerName”).
    -	Hint: + operator works with strings
 
 [[https://github.com/StarvinXarvin/Dialog-System/blob/main/docs/todo5.png]]
  
-###FINAL RESULT
+### FINAL RESULT
 After all of this is done, the end result should perform the dialog tree formation expressed in the drawing we saw before and it should look like this.
  
 [[https://github.com/StarvinXarvin/Dialog-System/blob/main/docs/Resultado%20final.png]]
 
-##POTENTIAL IMPROVEMENTS
+## POTENTIAL IMPROVEMENTS
 
 Something that would work better for more extensive dialogue systems with more intricate connections and stage progressions would be actual tree data types composed of nodes with parent, child and siblings that can be traveled more easily. With a small dialogue like this, a switch works fine and is faster to do, but on the long term, perhaps a tree would be the wisest option.
 Another thing that is worth noting is that the progress stage and the dialogue that is currently set in the sentenceQueue could be saved in a .xml file so that the progress is kept once you close and reopen the program. 
 
-##WEBGRAFIA
+## WEBGRAFIA
 https://www.gamedeveloper.com/design/defining-dialogue-systems
 https://en.wikipedia.org/wiki/Dialogue_tree
 https://avilgor.github.io/DialogSystem/
